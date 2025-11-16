@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpiceCraft 3.0 – The Art of Indian Flavors</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- My CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ===== Animated Spice Header ===== -->
+<div class="spice-ticker">
+    🌶️ 🌿 🧄 🫚 🌰 🧂 🍂 🪵 🌸 🌾 🌶️ 🌿 🧄 🫚 🌰 🧂 🍂 🪵 🌸 🌾
+</div>
+
+<!-- ===== PAGE 1: Welcome ===== -->
+<section id="welcome" class="centered">
+    <div class="welcome-box">
+        <h1>🌶️ SpiceCraft</h1>
+        <p>Discover the vibrant world of Indian spices</p>
+
+        <form id="userForm">
+            <input type="text" id="name" placeholder="Enter your name" required>
+            <input type="email" id="email" placeholder="Enter your email" required>
+            <button type="submit" class="btn">Continue</button>
+        </form>
+    </div>
+</section>
+
+<!-- ===== PAGE 2: Spices ===== -->
+<section id="spices" class="hidden">
+    <header>
+        <h2>Welcome to SpiceCraft 🌿</h2>
+        <p>Select a spice to explore its flavor & benefits</p>
+    </header>
+
+    <div class="spice-container">
+
+        <div class="spice-card" data-spice="chili" title="Click to explore Chili">🌶️ <h3>Red Chili</h3></div>
+        <div class="spice-card" data-spice="turmeric" title="Click to explore Turmeric">🌿 <h3>Turmeric</h3></div>
+        <div class="spice-card" data-spice="coriander" title="Click to explore Coriander">🌱 <h3>Coriander</h3></div>
+        <div class="spice-card" data-spice="tamarind" title="Click to explore Tamarind">🫚 <h3>Tamarind</h3></div>
+        <div class="spice-card" data-spice="clove" title="Click to explore Clove">🌰 <h3>Clove</h3></div>
+        <div class="spice-card" data-spice="cardamom" title="Click to explore Cardamom">🧄 <h3>Cardamom</h3></div>
+        <div class="spice-card" data-spice="cinnamon" title="Click to explore Cinnamon">🍂 <h3>Cinnamon</h3></div>
+        <div class="spice-card" data-spice="mustard" title="Click to explore Mustard">🧂 <h3>Mustard</h3></div>
+        <div class="spice-card" data-spice="pepper" title="Click to explore Pepper">🪵 <h3>Black Pepper</h3></div>
+        <div class="spice-card" data-spice="fennel" title="Click to explore Fennel">🌸 <h3>Fennel</h3></div>
+
+    </div>
+
+    <!-- EXTRA FEATURE BUTTONS -->
+    <div class="feature-buttons">
+        <button class="btn" onclick="showWelcomePopup()">Show Welcome Popup</button>
+        <button class="btn" onclick="toggleBackground()">Toggle Background</button>
+        <button class="btn" onclick="showDate()">Show Today’s Date</button>
+        <button class="btn" onclick="resetPage()">Reset Page</button>
+    </div>
+
+</section>
+
+<!-- ===== PAGE 3: Details ===== -->
+<section id="details" class="hidden">
+    <div class="detail-box">
+        <h2 id="spiceTitle"></h2>
+        <p id="spiceDesc"></p>
+
+        <label>🌶️ Spice Level:</label>
+        <div class="progress-bar">
+            <div id="spiceLevel" class="progress"></div>
+        </div>
+
+        <button id="backBtn" class="btn">← Back to Spices</button>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+    <div class="socials">
+        <a href="#"><i class="bi bi-instagram"></i></a>
+        <a href="#"><i class="bi bi-twitter-x"></i></a>
+        <a href="#"><i class="bi bi-facebook"></i></a>
+        <a href="#"><i class="bi bi-linkedin"></i></a>
+        <a href="#"><i class="bi bi-youtube"></i></a>
+    </div>
+    <p>© 2025 SpiceCraft | Crafted with ❤️ in India</p>
+</footer>
+
+
+<!-- 🔥 ALL JAVASCRIPT BELOW 🔥 -->
+<script>
+
+    // Pages
+    const form = document.getElementById("userForm");
+    const welcome = document.getElementById("welcome");
+    const spices = document.getElementById("spices");
+    const details = document.getElementById("details");
+
+    // Detail elements
+    const spiceTitle = document.getElementById("spiceTitle");
+    const spiceDesc = document.getElementById("spiceDesc");
+    const spiceLevel = document.getElementById("spiceLevel");
+    const backBtn = document.getElementById("backBtn");
+
+
+    // Move to spice page
+    form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        welcome.classList.add("hidden");
+        spices.classList.remove("hidden");
+    });
+
+
+    // Spice data
+    const spiceData = {
+        chili:{name:"🌶️ Red Chili",desc:"Hot and iconic Andhra spice.",level:90},
+        turmeric:{name:"🌿 Turmeric",desc:"Golden spice of India.",level:40},
+        coriander:{name:"🌱 Coriander",desc:"Fresh citrus-like flavor.",level:25},
+        tamarind:{name:"🫚 Tamarind",desc:"Tangy base for rasam.",level:20},
+        clove:{name:"🌰 Clove",desc:"Strong & aromatic.",level:75},
+        cardamom:{name:"🧄 Cardamom",desc:"Sweet & fragrant.",level:30},
+        cinnamon:{name:"🍂 Cinnamon",desc:"Warm & sweet aroma.",level:45},
+        mustard:{name:"🧂 Mustard",desc:"Perfect for tadkas.",level:50},
+        pepper:{name:"🪵 Black Pepper",desc:"Sharp & bold.",level:60},
+        fennel:{name:"🌸 Fennel",desc:"Sweet digestive seeds.",level:15}
+    };
+
+
+    // Spice card click
+    document.querySelectorAll(".spice-card").forEach(card => {
+        card.addEventListener("click", () => {
+
+            // highlight selected card
+            document.querySelectorAll(".spice-card").forEach(c => c.classList.remove("active"));
+            card.classList.add("active");
+
+            const key = card.dataset.spice;
+            const data = spiceData[key];
+
+            spices.classList.add("hidden");
+            details.classList.remove("hidden");
+
+            spiceTitle.textContent = data.name;
+            spiceDesc.textContent = data.desc;
+
+            const level = data.level;
+            spiceLevel.style.width = level + "%";
+            spiceLevel.textContent = level + "%";
+
+            if (level <= 25) spiceLevel.style.background = "#4CAF50";
+            else if (level <= 50) spiceLevel.style.background = "#FFD700";
+            else if (level <= 75) spiceLevel.style.background = "#FF8C00";
+            else spiceLevel.style.background = "#FF2400";
+        });
+    });
+
+
+    // Back button
+    backBtn.addEventListener("click", () => {
+        details.classList.add("hidden");
+        spices.classList.remove("hidden");
+    });
+
+
+    // EXTRA FUNCTIONS
+    function showWelcomePopup() {
+        alert("Welcome to SpiceCraft! 🌶️ Enjoy exploring Indian spices!");
+    }
+
+    let bgToggle = false;
+    function toggleBackground() {
+        bgToggle = !bgToggle;
+        document.body.style.background =
+            bgToggle
+            ? "linear-gradient(135deg,#ffddb3,#b53d00)"
+            : "linear-gradient(135deg,#f7c36a,#d14900)";
+    }
+
+    function showDate() {
+        alert("Today's Date: " + new Date().toDateString());
+    }
+
+    function resetPage() {
+        details.classList.add("hidden");
+        spices.classList.add("hidden");
+        welcome.classList.remove("hidden");
+        form.reset();
+        alert("Page Reset Successfully!");
+    }
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,168 @@
+/* ===== Orange Theme ===== */
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg,#f7c36a,#d14900);
+  color: #fff;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== Animated Ticker ===== */
+.spice-ticker {
+  white-space: nowrap;
+  overflow: hidden;
+  font-size: 1.6rem;
+  animation: moveSpices 15s linear infinite;
+  text-align: center;
+  padding: 8px 0;
+}
+@keyframes moveSpices {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+/* ===== Welcome Section ===== */
+.centered {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.welcome-box {
+  background: rgba(255,255,255,0.2);
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 0 20px rgba(0,0,0,0.3);
+}
+.welcome-box input {
+  display: block;
+  width: 250px;
+  margin: 10px auto;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+}
+.btn {
+  background: #fff;
+  color: #d14900;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.btn:hover { background: #d14900; color: #fff; }
+
+/* ===== Hidden ===== */
+.hidden { display: none; }
+
+/* ===== Spice Cards ===== */
+.spice-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 40px 20px;
+}
+.spice-card {
+  background: rgba(255,255,255,0.15);
+  border: 2px solid rgba(255,255,255,0.3);
+  width: 160px;
+  height: 160px;
+  border-radius: 15px;
+  text-align: center;
+  font-size: 2rem;
+  padding-top: 20px;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.spice-card:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+}
+.spice-card h3 {
+  font-size: 1.1rem;
+  color: #fff;
+}
+
+.spice-card.active {
+  border-color: #fff;
+  transform: scale(1.15);
+  box-shadow: 0 0 30px rgba(255,255,255,0.5);
+}
+
+/* ===== Feature Buttons ===== */
+.feature-buttons {
+  text-align: center;
+  margin-top: 20px;
+}
+.feature-buttons .btn {
+  background: #fff;
+  color: #d14900;
+  margin: 8px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+.feature-buttons .btn:hover {
+  background: #d14900;
+  color: #fff;
+}
+
+/* ===== Details Page ===== */
+.detail-box {
+  max-width: 500px;
+  margin: 60px auto;
+  background: rgba(255,255,255,0.2);
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+}
+
+.progress-bar {
+  background: rgba(255,255,255,0.2);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.progress {
+  color: #d14900;
+  font-weight: bold;
+  text-align: center;
+  height: 25px;
+  line-height: 25px;
+  border-radius: 10px;
+  transition: width 0.6s ease, background 0.3s ease;
+}
+
+/* ===== Footer ===== */
+footer {
+  margin-top: auto;
+  text-align: center;
+  background: rgba(255,255,255,0.1);
+  padding: 10px 0;
+  backdrop-filter: blur(6px);
+}
+footer .socials a {
+  color: #fff;
+  font-size: 1.4rem;
+  margin: 0 8px;
+  transition: 0.3s;
+}
+footer .socials a:hover {
+  color: #ffd27f;
+  transform: scale(1.2);
+}
+footer p {
+  font-size: 0.9rem;
+}
+
+/* ===== Responsive ===== */
+@media(max-width:768px){
+  .spice-card{width:120px;height:120px;font-size:1.5rem;}
+  .welcome-box{width:90%;}
+}
